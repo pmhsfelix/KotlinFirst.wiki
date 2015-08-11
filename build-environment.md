@@ -46,7 +46,7 @@ With this `build.gradle` file define, we can do a first build.
 And yes, we are aware that no kotlin source file was defined yet.
 Just keep with us while we prepare all the build environment.
 
-* After running `./gradlew build` we get the following directory tree
+After running `./gradlew build` we get the following directory tree
 
 ```
 .
