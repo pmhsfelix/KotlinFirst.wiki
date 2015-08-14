@@ -1,10 +1,10 @@
 # A simple "Hello Web" using Servlets and Jetty
 
-In the last [example](build-environment), we saw how to create a reproducible build environment for Kotlin and use it to create a simple console "Hello World".
-However console based "Hello World" are very 90's, so we will improve that by creating a "Hello Web" HTTP server using servlets and the [Jetty server](http://www.eclipse.org/jetty/).
+In the last [example](build-environment), we saw how to create a reproducible build environment for Kotlin and used it to create a simple console "Hello World".
+However console based "Hello World" examples are too 90's, so we will improve that by creating a "Hello Web" HTTP server using servlets and the [Jetty server](http://www.eclipse.org/jetty/).
 During that, we will see how Kotlin easily interops with Java.
 
-We'll start by adding the required dependencies to our `build.gradle`file
+We'll start by adding the required dependencies to our `build.gradle` file
 
 ```
 dependencies {
@@ -17,10 +17,10 @@ dependencies {
 ```
 
 * `joda-time` will be used to handle dates and get timestamps
-* `jetty-servlet` will provide the servlet host environment
+* `jetty-servlet` will provide the servlet hosting environment
 * finally, we'll use `org.slf4j` for logging
 
-Then, we change the `main` function to this
+The `main` function will now be responsible for creating the HTTP server and configure it with the servlet instance.
 
 ```
 package pmhsfelix.kotlinfirst
@@ -45,10 +45,10 @@ fun main(args:Array<String>) {
 }
 ```
 
-This small example is enough to illustrate some interesting Kotlin language characteristics:
+This small example is enough to illustrate some interesting Kotlin language characteristics.
 
 ```
-val logger = LoggerFactory.getLogger("main");`
+val logger = LoggerFactory.getLogger("main");
 ```
 
 [Local variables](http://kotlinlang.org/docs/reference/basic-syntax.html) are defined using `val`, for immutable variables, and `var`, for mutable variables.
@@ -56,7 +56,7 @@ Also, _type inference_ is used so that the variable's type doesn't have to be ex
 Method call is done in a way similar to Java: instance or class name followed by `.` and by the method's name.
 
 ```
-val port = if (portDef != null) Integer.valueOf(portDef) else 8080;`
+val port = if (portDef != null) Integer.valueOf(portDef) else 8080;
 ```
 
 `if` is an [expression](http://kotlinlang.org/docs/reference/control-flow.html) and not a statement (as in the Java language) and can therefore be used on the right side of an assignment.
@@ -69,7 +69,7 @@ val handler = ServletHandler();
 Java classes can be easily instantiated, however the syntax is not based on the `new` operator.
 Instead, [classes are "called" as if they were functions](http://kotlinlang.org/docs/reference/classes.html).
 
-So, what's left is defining the `HelloServlet` class
+Let's define the `HelloServlet` class to see some more Kotlin language features.
 
 ```
 package pmhsfelix.kotlinfirst
@@ -112,23 +112,22 @@ class HelloServlet : HttpServlet() {
 
 ```
 
-Lets look at some of the Kotlin language features used in this second excerpt
+Lets look at some of the language features used in this second excerpt
 
 ```
 val logger = LoggerFactory.getLogger("HelloServlet");
 ```
 
-Similar to functions, variables can be global to a package.
+Similarly to functions, variables can be global to a package.
 
 ```
 class HelloServlet : HttpServlet() {
 ```
 
 Kotlin classes can derive from Java classes, using single inheritance.
-The syntax, using `:`, is more similar to the one adopted by C++ and C#.
-The `()` at `: HttpServlet()` is required to explicitly define the used `HttpServlet` (i.e. base class) constructor used when creating a new `HelloServlet` instance.
-In this case, it is the parameterless constructor.
-This characteristic is related to the [primary constructors](http://kotlinlang.org/docs/reference/classes.html) feature.
+The syntax, using `:` and not `extends` or `implements`, is more similar to the one adopted by C++ and C#.
+The `()` at `: HttpServlet()` is required to explicitly define the `HttpServlet` constructor used when creating a new `HelloServlet` instance (the parameterless constructor in this case).
+This characteristic is related to the [primary constructors](http://kotlinlang.org/docs/reference/classes.html) language feature.
 
 ```
 res.setContentType("text/plain; charset=${utf8.name()}");
@@ -146,9 +145,9 @@ This final except illustrates three interesting language features
 
 * First, `use` is an [extension](http://kotlinlang.org/docs/reference/extensions.html) method defined over the `Closeable` interface.
 * The `{it.write(respBodyBytes)}` defines a function literal, where `it` is the implicit parameter.
-* Finally, the `use` call doesn't need the parenthesis on the invocation because the last (and single) parameter (the literal function) is a function.
+* Finally, the `use` call doesn't need the parenthesis on the invocation because the last parameter is a function.
 
-To run this example, we just need to rebuild (`./gradlew installDist`) and call the launcher scriopt
+To run this example, we just need to rebuild (`./gradlew installDist`) and call the launcher script
 
 ```
 $ build/install/KotlinFirst/bin/KotlinFirst
@@ -160,7 +159,7 @@ $ build/install/KotlinFirst/bin/KotlinFirst
 [main] INFO main - server started
 ``` 
 
-Point a browser to `http://localhost:8080` or a using a `curl` command will show our simple "Hello Web" example working
+Pointing a browser to `http://localhost:8080` or using a `curl` command will show our simple "Hello Web" example working
 
 ```
 $ curl -i http://localhost:8080
