@@ -4,7 +4,7 @@ Pre-conditions:
 * JDK installed
 * Gradle installed (e.g. use `brew install gradle` to install it on OSX)
 
-Make yourself confortable, create an empty `KotlinFirst` directory and move into it.
+Make yourself comfortable, create an empty `KotlinFirst` directory and move into it.
 We will start by creating a reproducible gradle-based build by using the [gradle wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html)
 
 So, begin by running
@@ -44,7 +44,7 @@ Notice also that the plugin is being provided via Maven, meaning that no special
 Everything needed will be downloaded on the first build run.
 
 With this `build.gradle` file defined, we can do a first build.
-And yes, we are aware that no kotlin source file was defined yet.
+And yes, we are aware that no Kotlin source file was defined yet.
 Just keep with us while we prepare all the build environment.
 
 After running `./gradlew build` we get the following directory tree.
@@ -67,7 +67,7 @@ After running `./gradlew build` we get the following directory tree.
 ├── gradlew
 └── gradlew.bat
 ```
-Notice the `build\libs\KotlinFirst.jar` file meaning that all the build process is in place (the name `KotlinFirst.jar` was infered from the folder name).
+Notice the `build\libs\KotlinFirst.jar` file meaning that all the build process is in place (the name `KotlinFirst.jar` was inferred from the folder name).
 As expected, the `KotlinFirst.jar` does have anything there, except for the manifest, since no source files  exist yet.
 
 ```
@@ -78,7 +78,7 @@ META-INF/MANIFEST.MF
 
 So, lets start creating some kotlin source files.
 First, create the source folder at `src/main/kotlin`.
-Notice that this folder name is similar to the `src/main/java` typically used in java projects, namely the ones based on Maven or Gradle, with the `java` replaced by `kotlin`.
+Notice that this folder name is similar to the `src/main/java` typically used in Java projects, namely the ones based on Maven or Gradle, with the `java` replaced by `kotlin`.
 Then, create the `KotlinFirst.kt` source file at that location, with the following contents
 
 ```
@@ -180,11 +180,11 @@ The resulting `build` folder will include the `install` folder with everything r
 │           └── kotlin-stdlib-0.12.613.jar
 ```
 
-Finally, use `bin/KotlinFirst` shell script to run it.
+Finally, use `bin/KotlinFirst` shell script to run the application.
 
 ```
 $ ./build/install/KotlinFirst/bin/kotlinfirst
 Hello world, from kotlin
 ```
 
-And this is all that's required to create a reproducible build environment for Kotlin projects targetting the JVM.
+And this is all that's required to create a reproducible build environment for Kotlin projects targeting the JVM.
