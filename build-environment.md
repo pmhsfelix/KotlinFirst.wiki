@@ -164,7 +164,7 @@ apply plugin: "application"
 mainClassName = "pmhsfelix.kotlinfirst.KotlinfirstPackage"
 ```
 
-Afterwards, execute `$ ./gradlew installApp`, which runs the `installApp` task provided by the `application` plugin.
+Afterwards, execute `$ ./gradlew installDist`, which runs the `installDist` task provided by the `application` plugin.
 
 The resulting `build` folder will include the `install` folder with everything required to run the application, namely the Kotlin dependencies (`kotlin-runtime` and `kotlin-stdlib`).
 
