@@ -1,16 +1,16 @@
-# Build environment
-
-# Notes
+# Creating a build environment
 
 Pre-conditions:
 * JDK installed
 * Gradle installed (e.g. use `brew install gradle` to install it on OSX)
 
-Make yourself confortable, create an empty directory and move into it.
-We will start by creating a reproducible gradle based build by using the [gradle wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html)
+Make yourself confortable, create an empty `KotlinFirst` directory and move into it.
+We will start by creating a reproducible gradle-based build by using the [gradle wrapper](https://docs.gradle.org/current/userguide/gradle_wrapper.html)
+
+So, begin by running
 
 ```
-gradle wrapper
+$ gradle wrapper
 ```
 
 This command creates a shell script, named `gradlew`, that is responsible for downloading the correct version of gradle and by starting it.
@@ -39,14 +39,15 @@ dependencies {
 }
 ```
 
-Notice that this build file uses the special `kotlin` gradle plugin, which defines the task require to compile Kotlin files.
-Notice also that the plugin is being provided via Maven.
+Notice that this build file uses the special `kotlin` gradle plugin, which defines the task required to compile Kotlin files.
+Notice also that the plugin is being provided via Maven, meaning that no special install is required.
+Everything needed will be downloaded on the first build run.
 
-With this `build.gradle` file define, we can do a first build.
+With this `build.gradle` file defined, we can do a first build.
 And yes, we are aware that no kotlin source file was defined yet.
 Just keep with us while we prepare all the build environment.
 
-After running `./gradlew build` we get the following directory tree
+After running `./gradlew build` we get the following directory tree.
 
 ```
 .
@@ -66,9 +67,8 @@ After running `./gradlew build` we get the following directory tree
 ├── gradlew
 └── gradlew.bat
 ```
-
-This means that all the build process is in place.
-As expected, the `KotlinFirst.jar` does have anything there, except for the manifest, since no source files exist.
+Notice the `build\libs\KotlinFirst.jar` file meaning that all the build process is in place (the name `KotlinFirst.jar` was infered from the folder name).
+As expected, the `KotlinFirst.jar` does have anything there, except for the manifest, since no source files  exist yet.
 
 ```
 $ jar tf build/libs/KotlinFirst.jar
@@ -79,7 +79,7 @@ META-INF/MANIFEST.MF
 So, lets start creating some kotlin source files.
 First, create the source folder at `src/main/kotlin`.
 Notice that this folder name is similar to the `src/main/java` typically used in java projects, namely the ones based on Maven or Gradle, with the `java` replaced by `kotlin`.
-Then, create the `KotlinFirst.kt source file at that location, with the following contents
+Then, create the `KotlinFirst.kt` source file at that location, with the following contents
 
 ```
 package pmhsfelix.kotlinfirst
@@ -89,14 +89,12 @@ fun main(args:Array<String>) {
 }
 ```
 
-
-
 The first line defines the [package](http://kotlinlang.org/docs/reference/packages.html). 
-Notice that there isn't a required mapping between package names and directories: the package name is `pmhsfelix.kotlinfirst` but it is place in the root source directory.
+Notice that there isn't a required mapping between package names and directories: the package name is `pmhsfelix.kotlinfirst` but the source file is placed in the root source directory.
 
- The remaining lines define the entry point function (yes, Kotlin can have functions at the [package level](http://kotlinlang.org/docs/reference/functions.html)).
+The remaining lines define the entry point function (yes, Kotlin can have functions at the [package level](http://kotlinlang.org/docs/reference/functions.html)).
 
-After building the project, the resulting JAR now has some classes on it.
+After building the project, the resulting JAR has some classes in it.
 
 ```
 $ jar tf build/libs/KotlinFirst.jar
@@ -108,7 +106,7 @@ pmhsfelix/kotlinfirst/KotlinfirstPackage$KotlinFirst$79ace982.class
 pmhsfelix/kotlinfirst/KotlinfirstPackage.class
 ```
 
-The `KotlinfirstPackage.class` appears to be the class created to host the package scope members, namely `main` function.
+The `KotlinfirstPackage.class` appears to be the class created to host the package scope members, namely the `main` function.
 
 We can try to star this application by doing
 
@@ -129,7 +127,7 @@ Caused by: java.lang.ClassNotFoundException: kotlin.jvm.internal.Reflection
     ... 1 more
 
 ```
-The reason is that even a minimal Kotlin program requires the Kotlin standard class library, which isn't being provided on the class path.
+The reason is that even a minimal Kotlin program such as this one requires the Kotlin standard class library, which isn't being provided on the class path.
 
 We can confirm this by looking into the compiled class
 
@@ -156,3 +154,37 @@ public final class pmhsfelix.kotlinfirst.KotlinfirstPackage {
 ```
 
 See how the static constructor is using the `createKotlinPackage`, define in the Kotlin support library.
+
+In order to obtain a build with all the dependencies included, we'll use the [`application`](https://docs.gradle.org/current/userguide/application_plugin.html) gradle plugin.
+For that, add the following to the `build.gradle` file.
+```
+apply plugin: "kotlin" 
+apply plugin: "application"
+
+mainClassName = "pmhsfelix.kotlinfirst.KotlinfirstPackage"
+```
+
+Afterwards, execute `$ ./gradlew installApp`, which runs the `installApp` task provided by the `application` plugin.
+
+The resulting `build` folder will include the `install` folder with everything required to run the application, namely the Kotlin dependencies (`kotlin-runtime` and `kotlin-stdlib`).
+
+```
+├── install
+│   └── KotlinFirst
+│       ├── bin
+│       │   ├── KotlinFirst
+│       │   └── KotlinFirst.bat
+│       └── lib
+│           ├── KotlinFirst.jar
+│           ├── kotlin-runtime-0.12.613.jar
+│           └── kotlin-stdlib-0.12.613.jar
+```
+
+Finally, use `bin/KotlinFirst` shell script to run it.
+
+```
+$ ./build/install/KotlinFirst/bin/kotlinfirst
+Hello world, from kotlin
+```
+
+And this is all that's required to create a reproducible build environment for Kotlin projects targetting the JVM.
