@@ -16,9 +16,9 @@ dependencies {
 }
 ```
 
-* `joda-time` will be used to handle dates and get timestamps
-* `jetty-servlet` will provide the servlet hosting environment
-* finally, we'll use `org.slf4j` for logging
+* `joda-time` will be used to handle dates and get timestamps.
+* `jetty-servlet` will provide the servlet hosting environment.
+* Finally, we'll use `org.slf4j` for logging.
 
 The `main` function will now be responsible for creating the HTTP server and configure it with the servlet instance.
 
@@ -109,7 +109,6 @@ class HelloServlet : HttpServlet() {
         }         
     }
 }
-
 ```
 
 Lets look at some of the language features used in this second excerpt
@@ -141,13 +140,13 @@ res.getOutputStream().use {
 }    
 ```
 
-This final except illustrates three interesting language features
+This final excerpt illustrates three interesting language features
 
 * First, `use` is an [extension](http://kotlinlang.org/docs/reference/extensions.html) method defined over the `Closeable` interface.
 * The `{it.write(respBodyBytes)}` defines a function literal, where `it` is the implicit parameter.
 * Finally, the `use` call doesn't need the parenthesis on the invocation because the last parameter is a function.
 
-To run this example, we just need to rebuild (`./gradlew installDist`) and call the launcher script
+To run the complete example, we just need to rebuild (`./gradlew installDist`) and call the launcher script.
 
 ```
 $ build/install/KotlinFirst/bin/KotlinFirst
@@ -159,7 +158,7 @@ $ build/install/KotlinFirst/bin/KotlinFirst
 [main] INFO main - server started
 ``` 
 
-Pointing a browser to `http://localhost:8080` or using a `curl` command will show our simple "Hello Web" example working
+Pointing a browser to `http://localhost:8080` or using a `curl` command will show our simple "Hello Web" example working.
 
 ```
 $ curl -i http://localhost:8080
@@ -171,3 +170,6 @@ Server: Jetty(9.3.2.v20150730)
 
 Hello Web, from Kotlin (current date and time is 2015-08-14T23:11:52.568+01:00)
 ```
+
+The source code for this example is available at [https://github.com/pmhsfelix/KotlinFirst/tree/0.2.0](https://github.com/pmhsfelix/KotlinFirst/tree/0.2.0).
+
