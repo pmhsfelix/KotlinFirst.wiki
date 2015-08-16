@@ -173,3 +173,15 @@ Hello Web, from Kotlin (current date and time is 2015-08-14T23:11:52.568+01:00)
 
 The source code for this example is available at [https://github.com/pmhsfelix/KotlinFirst/tree/0.2.0](https://github.com/pmhsfelix/KotlinFirst/tree/0.2.0).
 
+```
+$ curl -i http://kotlin-first.herokuapp.com
+HTTP/1.1 200 OK
+Connection: keep-alive
+Date: Sun, 16 Aug 2015 12:06:51 GMT
+Content-Type: text/plain;charset=utf-8
+Content-Length: 75
+Server: Jetty(9.3.2.v20150730)
+Via: 1.1 vegur
+
+Hello Web, from Kotlin (current date and time is 2015-08-16T12:06:51.206Z)
+```
